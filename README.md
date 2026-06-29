@@ -1,10 +1,30 @@
+# DOKUMENTASI UJIAN AKHIR SEMESTER (UAS) 
+* **Mata Kuliah:** Pengujian dan Penjaminan Kualitas Perangkat Lunak (PPKPL)
+* **Nama Lengkap:** Naila Hanifah
+* **NIM:** 2310817220016
+
+---
+
+## Fitur Tambahan & Implementasi Pengujian Mandiri
+Repositori ini dikloning dari proyek kelompok sebelumnya untuk memenuhi persyaratan UAS dengan penambahan modul pengujian mandiri sebagai berikut:
+
+### 1. Automated Regression Testing (Soal 1)
+* **Lokasi Skrip:** `tests/Selenium/test_regression_uas.py`
+* **Deskripsi:** Skrip pengujian otomatis berbasis Python Selenium untuk memvalidasi ketahanan alur identifikasi VIN hingga deteksi anomali pada simulator kelistrikan.
+
+### 2. Performance & Load Testing (Soal 2)
+* **Lokasi Skrip:** `tests/Selenium/load_test_uas.py`
+* **Deskripsi:** Skrip simulasi pengujian beban multi-threading untuk menguji kapasitas server dalam menangani 100 operator secara simultan.
+
+---
+
 # Track Transport - Electrical Testing & Quality Assurance System
 
-> **Status:** 🏗️ In Active Development (US 3.x Implementation Phase)
+> **Status:** In Active Development (US 3.x Implementation Phase)
 
 A dedicated platform for automated electrical and safety systems testing of vehicles. Track Transport provides production operators with a streamlined workflow for VIN scanning, automated electrical component testing, anomaly detection, and digital QC report generation.
 
-## 🎯 Project Overview
+## Project Overview
 
 Track Transport is currently focused on **Journey 3: Electrical & Safety Systems Testing (US 3.x)**, delivering automated testing capabilities for electrical components, lights, sensors, and safety features in vehicles. The system automates the testing process from vehicle identification through QC reporting.
 
@@ -15,7 +35,7 @@ Track Transport is currently focused on **Journey 3: Electrical & Safety Systems
 4. **QC Report Generation (US 3.4)**: Generate digital quality assurance reports
 5. **Test Finalization (US 3.5)**: Complete testing workflow and update production status
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Backend**: Laravel 11 (PHP 8.2+)
 - **Frontend**: Blade Templates with JavaScript (MVC Architecture)
@@ -25,39 +45,39 @@ Track Transport is currently focused on **Journey 3: Electrical & Safety Systems
 - **External APIs**: NHTSA VPIC (Vehicle Product Information Catalog)
 - **JavaScript Modules**: Modular MVC pattern (VINModel, VINView, VINController)
 
-## ✨ Implemented Features
+## Implemented Features
 
 ### US 3.1: Vehicle Identification
-- ✅ VIN barcode scanning interface
-- ✅ NHTSA VPIC API integration for vehicle data lookup
-- ✅ Real-time vehicle information display (model name, color, specifications)
-- ✅ Form validation (11-17 character VIN format)
-- ✅ Error handling for invalid VINs
+- VIN barcode scanning interface
+- NHTSA VPIC API integration for vehicle data lookup
+- Real-time vehicle information display (model name, color, specifications)
+- Form validation (11-17 character VIN format)
+- Error handling for invalid VINs
 
 ### US 3.2: Automated Electrical Testing
-- ✅ Hardware simulator interface for testing components
-- ✅ Support for multiple electrical components testing
-- ✅ Voltage recording and validation
-- ✅ Automatic test profile loading by VIN
+- Hardware simulator interface for testing components
+- Support for multiple electrical components testing
+- Voltage recording and validation
+- Automatic test profile loading by VIN
 
 ### US 3.3: Real-time Anomaly Detection & Logging
-- ✅ Sensor data logging with server-side validation
-- ✅ Automatic anomaly detection (voltage bounds checking)
-- ✅ PASS/FAIL status determination
-- ✅ Database persistence of test results
-- ✅ CSRF protection for data submissions
+- Sensor data logging with server-side validation
+- Automatic anomaly detection (voltage bounds checking)
+- PASS/FAIL status determination
+- Database persistence of test results
+- CSRF protection for data submissions
 
 ### US 3.4: Digital QC Report Generation
-- ✅ QC report view with test results
-- ✅ Report generation from test data
-- ✅ Digital documentation of test outcomes
+- QC report view with test results
+- Report generation from test data
+- Digital documentation of test outcomes
 
 ### US 3.5: Test Finalization
-- ✅ Finalize test workflow
-- ✅ Update production status
-- ✅ Test completion tracking
+- Finalize test workflow
+- Update production status
+- Test completion tracking
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Track-Transport/
@@ -128,22 +148,22 @@ Track-Transport/
 └── README.md
 ```
 
-## 🚦 Development Status
+## Development Status
 
 | User Story | Feature | Status |
 |---------|---------|--------|
-| US 3.1 | Vehicle Identification (VIN Scanner) | ✅ Complete |
-| US 3.2 | Automated Electrical Test (Hardware Simulator) | ✅ Complete |
-| US 3.3 | Real-time Anomaly Detection & Logging | ✅ Complete |
-| US 3.4 | Digital QC Report Generation | ✅ Complete |
-| US 3.5 | Test Finalization & Status Update | ✅ Complete |
-| Future | User Authentication & Authorization | ⏳ Planned |
-| Future | Advanced Error Handling & Validation | 🏗️ In Progress |
-| Future | Production Deployment Pipeline | ⏳ Planned |
+| US 3.1 | Vehicle Identification (VIN Scanner) | Complete |
+| US 3.2 | Automated Electrical Test (Hardware Simulator) | Complete |
+| US 3.3 | Real-time Anomaly Detection & Logging | Complete |
+| US 3.4 | Digital QC Report Generation | Complete |
+| US 3.5 | Test Finalization & Status Update | Complete |
+| Future | User Authentication & Authorization | Planned |
+| Future | Advanced Error Handling & Validation | In Progress |
+| Future | Production Deployment Pipeline | Planned |
 
-**Legend**: ✅ Complete | 🏗️ In Progress | ⏳ Planned
+**Legend**: Complete | In Progress | Planned
 
-## 🔧 Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 - PHP 8.2 or higher
@@ -215,7 +235,7 @@ php artisan serve
 
 The application will be available at `http://localhost:8000`
 
-## 🎯 Quick Start
+## Quick Start
 
 1. **Access the Application**: Navigate to `http://localhost:8000`
 2. **Scan Vehicle VIN**: Use the VIN Scanner interface (US 3.1) to scan or enter a vehicle VIN
@@ -223,22 +243,22 @@ The application will be available at `http://localhost:8000`
 4. **Review Results**: Check the QC report (US 3.4) for test outcomes
 5. **Finalize**: Complete the testing workflow (US 3.5)
 
-## 📚 Documentation
+## Documentation
 
 - **[Vehicle Identification (US 3.1)](./Vehicle_Identification.md)** - VIN scanning and NHTSA API integration details
 - **[US 3.3 Implementation](./US_3.3_IMPLEMENTATION.md)** - Anomaly detection and logging backend implementation
 - **[Frontend Architecture](./resources/js/)** - MVC pattern with VINModel, VINView, VINController
 - **[API Routes](./routes/web.php)** - Available endpoints for vehicle identification and testing
 
-## ⚠️ Current Development Notes
+## Current Development Notes
 
 ### What's Working
-- ✅ VIN scanning and vehicle data retrieval via NHTSA VPIC API
-- ✅ Automated electrical component testing interface
-- ✅ Real-time anomaly detection with server-side validation
-- ✅ Digital QC report generation
-- ✅ Database persistence for all test data
-- ✅ CSRF protection for all POST requests
+- VIN scanning and vehicle data retrieval via NHTSA VPIC API
+- Automated electrical component testing interface
+- Real-time anomaly detection with server-side validation
+- Digital QC report generation
+- Database persistence for all test data
+- CSRF protection for all POST requests
 
 ### Areas for Enhancement
 - **User Authentication**: Security/auth system not yet implemented
@@ -247,7 +267,7 @@ The application will be available at `http://localhost:8000`
 - **Performance**: Real-time monitoring optimization in progress
 - **Scalability**: Prepared for production deployment setup
 
-## 📋 Next Steps
+## Next Steps
 
 1. Implement user authentication and authorization system
 2. Add comprehensive error handling and user feedback mechanisms
@@ -258,27 +278,27 @@ The application will be available at `http://localhost:8000`
 7. Production deployment pipeline setup
 8. Documentation expansion for API endpoints
 
-## 🏗️ Future Enhancements
+## Future Enhancements
 
 - **Journey 1**: Emission Testing workflow
 - **Journey 2**: Wind Tunnel Testing capabilities
 - **Journey 4**: Crash Testing Analysis features
 - **Advanced Features**: WebSocket real-time monitoring, batch processing, reporting analytics
 
-## 👥 Development Team
+## Development Team
 
 - Muhammad Firas (Emission Testing)
 - Muhammad Nurwahyudi Adhitama (Wind Tunnel Testing)
 - Naila Hanifah (Electrical Testing & VIN Scanner)
 - Nur Hikmah (Crash Testing Analysis)
 
-## 📄 References
+## References
 
 Based on PRD: "Platform Terintegrasi Manajemen Kelayakan dan Sertifikasi Keamanan Kendaraan Berbasis Digital" (Integrated Vehicle Fitness & Security Certification Management Platform)
 
 Year: 2026
 
-## ⚖️ License
+## License
 
 This project is developed as part of software testing and quality assurance coursework.
 

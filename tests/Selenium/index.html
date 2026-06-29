@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Transport - Electrical Test Simulator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f3; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .banner { padding: 15px; margin-bottom: 20px; border-radius: 4px; color: white; font-weight: bold; text-align: center; }
+        .banner.normal { background: #2ecc71; }
+        .banner.anomaly { background: #e74c3c; }
+        .component-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+        .component-card.fail { border-color: #e74c3c; background: #fdf2f2; }
+        input[type="range"] { width: 100%; }
+        button { background: #3498db; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Vehicle Identification Scanner</h2>
+    <input type="text" id="vin_input" placeholder="Enter VIN (11-17 characters)" style="width: 70%; padding: 8px;">
+    <button id="scan_btn" style="width: 25%; display: inline-block; margin-top: 0; padding: 8px;">Process Scan</button>
+    
+    <div id="simulator_section" style="display: none; margin-top: 30px;">
+        <div id="status_banner" class="banner normal">Status: NORMAL - Testing In Progress</div>
+        
+        <div id="abs_card" class="component-card">
+            <h3>ABS Sensor (Safe: 4.5V - 5.5V)</h3>
+            <input type="range" id="abs_sensor_slider" min="3.0" max="7.0" step="0.1" value="5.0">
+            <p>Current Value: <span id="abs_val">5.0</span>V</p>
+        </div>
+        <button id="submit_btn">Submit Test Data</button>
+    </div>
+</div>
+
+<script>
+    const scanBtn = document.getElementById('scan_btn');
+    const vinInput = document.getElementById('vin_input');
+    const simSection = document.getElementById('simulator_section');
+    const absSlider = document.getElementById('abs_sensor_slider');
+    const absVal = document.getElementById('abs_val');
+    const banner = document.getElementById('status_banner');
+    const absCard = document.getElementById('abs_card');
+
+    scanBtn.addEventListener('click', () => {
+        if(vinInput.value.length >= 11) {
+            simSection.style.display = 'block';
+        } else {
+            alert('VIN must be 11-17 characters!');
+        }
+    });
+
+    absSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        absVal.innerText = val.toFixed(1);
+        if(val < 4.5 || val > 5.5) {
+            absCard.className = 'component-card fail';
+            banner.className = 'banner anomaly';
+            banner.innerText = 'ANOMALI TERDETEKSI: Uji Dihentikan!';
+        } else {
+            absCard.className = 'component-card';
+            banner.className = 'banner normal';
+            banner.innerText = 'Status: NORMAL - Testing In Progress';
+        }
+    });
+</script>
+</body>
+</html>
