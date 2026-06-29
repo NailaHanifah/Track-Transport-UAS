@@ -2,17 +2,14 @@ import concurrent.futures
 import requests
 import time
 
-# Alamat target simulasi kamu
 URL = "http://localhost:8000"
-# Jumlah simulasi operator/pengguna simultan (Sesuai Soal 2c)
 TOTAL_OPERATORS = 100 
 
 def send_request(user_id):
     start_time = time.time()
     try:
         response = requests.get(URL, timeout=5)
-        latency = (time.time() - start_time) * 1000  # Ubah ke milidetik (ms)
-        return response.status_code, latency
+        latency = (time.time() - start_time) * 1000  
     except Exception:
         return "Error", 0
 
